@@ -1,0 +1,86 @@
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Animación del label flotante */
+.floatingLabel {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  color: #71717a; /* Zinc-500 */
+  background: white;
+  padding: 0 6px;
+  font-size: 0.9rem;
+}
+
+.hasIcon .floatingLabel {
+  left: 40px;
+}
+
+/* Cuando se enfoca o tiene texto, el label flota hacia arriba */
+.input:focus ~ .floatingLabel,
+.input:not(:placeholder-shown) ~ .floatingLabel {
+  top: 0;
+  left: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #09090b; /* Zinc-950 */
+}
+
+/* Efecto de brillo en focus */
+.input {
+  transition: all 0.2s ease;
+  background-color: #ffffff;
+  color: #09090b !important;
+  border-width: 1px !important;
+}
+
+.input:focus {
+  border-color: #09090b !important;
+  box-shadow: 0 4px 20px -2px rgba(9, 9, 11, 0.05) !important;
+}
+
+/* Animación de error */
+.error {
+  border-color: #ef4444 !important;
+  animation: shake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.error ~ .floatingLabel {
+  color: #ef4444 !important;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+.errorMessage {
+  color: #ef4444;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
